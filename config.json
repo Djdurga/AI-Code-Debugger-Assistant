@@ -1,0 +1,50 @@
+{
+  "name": "AI Code Debugger Assistant",
+  "version": "1.0.0",
+  "description": "Intelligent code debugging, analysis, and optimization tool",
+  "author": "Developer",
+  "license": "MIT",
+  "python": {
+    "version": "3.8+",
+    "packages": [
+      "Flask==2.3.2",
+      "Flask-CORS==4.0.0",
+      "python-dotenv==1.0.0",
+      "requests==2.31.0"
+    ]
+  },
+  "features": [
+    "Code Debugging",
+    "Code Analysis",
+    "Code Formatting",
+    "Fix Suggestions",
+    "Multi-Language Support",
+    "REST API",
+    "Web UI"
+  ],
+  "supported_languages": [
+    "Python",
+    "JavaScript",
+    "Java",
+    "C++",
+    "C#",
+    "Ruby",
+    "Go",
+    "Rust"
+  ],
+  "api": {
+    "base_url": "http://localhost:5000/api",
+    "endpoints": {
+      "health": "/health",
+      "debug": "/debug",
+      "analyze": "/analyze",
+      "format": "/format",
+      "suggest_fix": "/suggest-fix",
+      "languages": "/languages"
+    }
+  },
+  "ports": {
+    "backend": 5000,
+    "frontend": 8000
+  }
+}

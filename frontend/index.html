@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Debugger Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 AI Code Debugger Assistant</h1>
+            <p>Intelligent code analysis, debugging, and optimization tool</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <ul class="nav-items">
+                <li><a href="#" class="nav-link active" onclick="switchTab('debug')">Debug</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('analyze')">Analyze</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('format')">Format</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('suggest')">Suggestions</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('run')">🚀 Run Code</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('multi-agent')">🤖 Multi-Agent</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab('ai')">✨ AI Analysis</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Debug Tab -->
+            <section id="debug-tab" class="tab-content active">
+                <div class="section-title">Code Debugger</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="debug-language">Language:</label>
+                        <select id="debug-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="csharp">C#</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="debug-code" class="code-editor" placeholder="Paste your code here..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="debugCode()">Debug Code</button>
+                </div>
+
+                <div id="debug-results" class="results-section"></div>
+            </section>
+
+            <!-- Analyze Tab -->
+            <section id="analyze-tab" class="tab-content">
+                <div class="section-title">Code Analysis</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="analyze-language">Language:</label>
+                        <select id="analyze-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="analyze-code" class="code-editor" placeholder="Paste your code here..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="analyzeCode()">Analyze Code</button>
+                </div>
+
+                <div id="analyze-results" class="results-section"></div>
+            </section>
+
+            <!-- Format Tab -->
+            <section id="format-tab" class="tab-content">
+                <div class="section-title">Code Formatter</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="format-language">Language:</label>
+                        <select id="format-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="format-code" class="code-editor" placeholder="Paste your code here..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="formatCode()">Format Code</button>
+                </div>
+
+                <div id="format-results" class="results-section"></div>
+            </section>
+
+            <!-- Suggestions Tab -->
+            <section id="suggest-tab" class="tab-content">
+                <div class="section-title">Fix Suggestions</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="suggest-language">Language:</label>
+                        <select id="suggest-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="error-message" class="code-editor" placeholder="Paste error message here..." style="height: 80px;"></textarea>
+                    
+                    <textarea id="suggest-code" class="code-editor" placeholder="Paste your code here (optional)..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="suggestFix()">Get Fix Suggestions</button>
+                </div>
+
+                <div id="suggest-results" class="results-section"></div>
+            </section>
+
+            <!-- Run Code Tab (NEW) -->
+            <section id="run-tab" class="tab-content">
+                <div class="section-title">🚀 Execute Code (Sandbox)</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="run-language">Language:</label>
+                        <select id="run-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="run-code" class="code-editor" placeholder="Paste code to execute..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="runCode()">⚡ Execute Code</button>
+                </div>
+
+                <div id="run-results" class="results-section"></div>
+            </section>
+
+            <!-- Multi-Agent Analysis Tab (NEW) -->
+            <section id="multi-agent-tab" class="tab-content">
+                <div class="section-title">🤖 Multi-Agent Analysis</div>
+                <div class="editor-section">
+                    <div class="input-group">
+                        <label for="agent-language">Language:</label>
+                        <select id="agent-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="agent-code" class="code-editor" placeholder="Paste code for multi-agent analysis..."></textarea>
+                    
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="runMultiAgentAnalysis()">🔍 Full Analysis</button>
+                        <button class="btn btn-primary" style="background: #764ba2; margin-left: 10px;" onclick="detectBugs()">🐛 Detect Bugs Only</button>
+                        <button class="btn btn-primary" style="background: #667eea; margin-left: 10px;" onclick="generateFixes()">🔧 Generate Fixes</button>
+                        <button class="btn btn-primary" style="background: #764ba2; margin-left: 10px;" onclick="explainCode()">📚 Explain Code</button>
+                    </div>
+                </div>
+
+                <div id="agent-results" class="results-section"></div>
+            </section>
+
+            <!-- AI Analysis Tab (NEW) -->
+            <section id="ai-tab" class="tab-content">
+                <div class="section-title">✨ AI-Powered Analysis</div>
+                <div class="editor-section">
+                    <div style="margin-bottom: 20px; padding: 15px; background: #e8f4f8; border-radius: 4px;">
+                        <p><strong>AI Providers Status:</strong></p>
+                        <div id="ai-providers-status"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ai-language">Language:</label>
+                        <select id="ai-language" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ai-provider">AI Provider:</label>
+                        <select id="ai-provider" class="language-select">
+                            <option value="auto">Auto (Best Available)</option>
+                            <option value="openai">OpenAI (GPT)</option>
+                            <option value="claude">Claude (Anthropic)</option>
+                            <option value="local">Local AI</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="ai-code" class="code-editor" placeholder="Paste code for AI analysis..."></textarea>
+                    
+                    <button class="btn btn-primary" onclick="aiAnalyzeCode()">🧠 AI Analysis</button>
+                </div>
+
+                <div id="ai-results" class="results-section"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 AI Code Debugger Assistant. Built for developers by developers.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
